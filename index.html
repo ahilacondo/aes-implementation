@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AES Encryption (Desde Cero)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2 class="title">AES Encryption</h2>
+        
+        <div class="form-group">
+            <label>
+                Enter Plain Text to Encrypt 
+                <span class="badge req">Requerido</span>
+                <span class="badge info">Sin límite</span>
+            </label>
+            <textarea id="inputText" rows="4" placeholder="Cifrado AES es increible"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label title="ECB cifra cada bloque de forma independiente. CBC requiere un IV.">
+                Select Cipher Mode of Encryption <span class="info-icon">ℹ️</span>
+                <span class="badge req">Requerido</span>
+            </label>
+            <select id="cipherMode" onchange="toggleIV()">
+                <option value="ECB">ECB (Electronic Codebook)</option>
+                <option value="CBC">CBC (Cipher Block Chaining)</option>
+            </select>
+        </div>
+
+        <!-- EL PADDING FUE REMOVIDO DE LA VISTA PARA LIMPIAR LA INTERFAZ -->
+        <!-- El motor matemático aplica PKCS#7 por defecto de forma invisible -->
+
+        <div class="form-group">
+            <label title="El Vector de Inicialización asegura que bloques iguales no se cifren igual.">
+                Enter IV <span class="info-icon">ℹ️</span>
+                <span class="badge opt" id="ivReqBadge">Opcional (ECB)</span>
+                <span class="badge info">Exactamente 16 caracteres</span>
+            </label>
+            <input type="text" id="inputIV" placeholder="No aplica para modo ECB" disabled maxlength="16">
+        </div>
+
+        <div class="form-group">
+            <label title="Tamaño de la clave. 128 bits = 16 caracteres, 192 = 24, 256 = 32.">
+                Key Size in Bits <span class="info-icon">ℹ️</span>
+                <span class="badge req">Requerido</span>
+            </label>
+            <select id="keySize" onchange="updateKeyRestriction()">
+                <option value="128">128 bits</option>
+                <option value="192">192 bits</option>
+                <option value="256">256 bits</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label title="Tu contraseña secreta.">
+                Enter Secret Key <span class="info-icon">ℹ️</span>
+                <span class="badge req">Requerido</span>
+                <span class="badge info" id="keyLenBadge">Exactamente 16 caracteres</span>
+            </label>
+            <input type="text" id="inputKey" value="ClaveSecreta1234" maxlength="16">
+        </div>
+
+        <div class="buttons-container">
+            <button class="btn-primary" onclick="ejecutarAccion('cifrar')">Encrypt</button>
+            <button class="btn-secondary" onclick="ejecutarAccion('descifrar')">Decrypt (Reverse Hex)</button>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+            <div class="result-header">
+                <h3>AES Encrypted Output (Hex)</h3>
+                <button class="btn-outline" onclick="copiarResultado()" id="btnCopy">Copy</button>
+            </div>
+            <textarea id="outputText" rows="4" readonly></textarea>
+        </div>
+    </div>
+
+    <script src="aes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
